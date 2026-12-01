@@ -185,6 +185,12 @@ by the proxy in front of the shop, before the endpoint runs and without anything
 See [order_capture.md](order_capture.md) for the preconditions, the auto-capture setting that may
 have charged the order already, and why a capture must never be retried blindly.
 
+## Internal comments
+
+`GET` and `POST` `api/v3/orders/<order_id>/comments.json` read and add the internal remarks that
+staff write in the order's Comments box in the admin. This is not the customer's checkout `comment`.
+See [order_comments.md](order_comments.md).
+
 ## Refund
 
 To cancel full order just send an empty POST request to `api/v3/orders/<order_id>/refunds.json`.
