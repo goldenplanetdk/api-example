@@ -71,6 +71,8 @@ In this response
 `is_processed` - general status of batch command,
 `result` - if some of operations body contains an error you will find it here(this particular message says that in 3rd operation id of product you have specified doesn't exist) 
 
+Finished batches are kept for 30 days. After that the batch and its results are removed and `api/batches/<ID>.json` returns 404, so read the results you need before then.
+
 
 Also you can use `api/products/variants/batches.json` to update specific variant:
 
