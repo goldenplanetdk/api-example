@@ -19,6 +19,8 @@ send PUT request to variant PUT /api/v3/products/1/variants/1001.json
 }
 ```
 
+A variant has at most one stock entry per place. Entries for places the variant already has are updated, and entries for new places are added. If a request names the same place twice, only the last entry is used.
+
 Also you can submit relative quantity changes, .e.g.
 PUT /api/v3/products/1/variants/1001.json
 
