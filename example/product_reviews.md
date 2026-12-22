@@ -44,4 +44,4 @@ POST /api/v3/products/5440/reviews.json
 ## Filtering
 
 `GET /api/v3/reviews.json?is_external=true` returns only the external reviews, `=false` only the shop's
-own. Any other value answers `400`. It can be combined with `filter`, `sort`, `page` and `limit`.
+own. Any other value answers `400`. It can be combined with `filter`, `sorting`, `page` and `limit`.
