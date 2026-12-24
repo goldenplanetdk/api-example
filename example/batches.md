@@ -1,5 +1,6 @@
 To create batch send multiple operations in array using POST to `api/batches.json`:
-You could use any available endpoind listed in `https://{yourdomain.dk}/api/doc`
+You could use any available endpoind listed in `https://{yourdomain.dk}/api/doc`.
+The `url` of an operation must address the API: a path that starts with `/api/` (or a full URL of your shop with such a path). A URL to any other part of the shop, or with `..` in it, is refused with `400 Bad Request` and the batch is not created.
 Just make sure that api token has proper scopes.
 
 ```json
