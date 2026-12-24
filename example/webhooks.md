@@ -19,11 +19,9 @@ ranges, whether written as an address or as a host name that resolves to one. If
 several addresses, all of them must be public.
 
 * Any port is fine (`https://hooks.example.com:8089/orders`). The scheme is `http` or `https`.
-* It is checked **when you save the webhook**: a refused url answers `400` with the error on `url`.
+* It is checked **when you save the webhook**: a refused url answers `400` and nothing is saved.
 
-```json
-{"code": 400, "message": "Validation Failed", "errors": {"children": {"url": {"errors": ["The URL points to an internal or unsupported address, so it cannot be used for a webhook."]}}}}
-```
+The error is attached to the `url` field: "The URL points to an internal or unsupported address, so it cannot be used for a webhook."
 
 * It is checked **again on every delivery**, so a host name that later starts to resolve to an
   internal address is not called either. That delivery is logged as failed with
