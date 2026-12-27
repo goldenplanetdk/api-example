@@ -238,6 +238,14 @@ So for products, either:
 - use the `product.*` webhooks, which deliver the payload right away, and use the event list only
   for orders, customers and the rest.
 
+## Settings: secrets are never given out
+
+A change of a secret setting (SMTP password, payment and integration keys, client secrets, the master
+password) makes **no event at all**, so it is neither listed here nor delivered by a webhook. Older
+`configuration.*` events of such a setting that are still stored read as `********` in `data` and
+`changed_fields` (`value` and `previous_value`). The settings of `GET /api/v3/configurations` do the same:
+a secret's `value` and `previous_value` read `********` (empty stays empty).
+
 ## Errors
 
 | Status | When |

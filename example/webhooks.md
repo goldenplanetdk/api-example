@@ -39,3 +39,9 @@ The error is attached to the `url` field: "The URL points to an internal or unsu
 
 Other failures (a `4xx`, `5xx`, timeout) are retried for about a day and then the webhook is
 disabled, as before.
+
+## Settings: secrets are never sent
+
+A change of a secret setting (SMTP password, payment and integration keys, client secrets, the master
+password) triggers no `configuration.*` webhook. A webhook that was stored before and holds such a
+setting is not sent, not even as a retry.
