@@ -41,6 +41,19 @@ POST /api/v3/products/5440/reviews.json
  "is_external": true, "created_at": "2026-12-22T16:24:39+01:00", ...}
 ```
 
+## `created_at`
+
+The date of a review is `created_at`, `yyyy-MM-dd HH:mm:ss` in the shop's time.
+
+| Request | Stored date |
+|---|---|
+| `POST` without `created_at` (or `null` / `""`) | the time of the request |
+| `POST` with `created_at` | the given date |
+| `PUT` without `created_at` | unchanged: a `PUT` that only sets `is_enabled` keeps the original date |
+| `PUT` with `created_at` | the given date |
+| `PUT` with `created_at` as `null` / `""` | the time of the request |
+| Badly formatted date | `400`, nothing is stored |
+
 ## Filtering
 
 `GET /api/v3/reviews.json?is_external=true` returns only the external reviews, `=false` only the shop's
