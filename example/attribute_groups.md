@@ -14,9 +14,14 @@ Endpoint: `/api/v3/attributegroups.json` (v3 only). Values are assigned to group
 ```json
 [
   {"id": 1, "title": "Black", "sorting": 0, "code": "#000000"},
-  {"id": 2, "title": "Red", "sorting": 0, "code": "#FF0000"}
+  {"id": 2, "title": "Red", "sorting": 0, "code": "#FF0000", "external_id": "17"}
 ]
 ```
+
+`external_id` is only there on a group that has one (see "External ID" below). The answer carries the
+header `X-Obb-Attribute-Group-Link`, whose value is the id of the shop's default language. A client
+can read it to know that this shop links groups by `external_id`: an older shop answers without the
+header, and a list without any group having an `external_id` looks the same on both otherwise.
 
 ## Create a group
 
@@ -32,6 +37,31 @@ Endpoint: `/api/v3/attributegroups.json` (v3 only). Values are assigned to group
 
 Only `title` is required. `code` is optional, at most 7 characters, and **unique** across groups -
 a duplicate or over-long value comes back as a 400 rather than a driver error.
+
+## Title in several languages
+
+`title` is a plain text, or a map of language ids to texts. A map names the title in each language
+at once, on create and on update:
+
+```json
+{"title": {"da": "Blå", "en": "Blue"}, "sorting": 10}
+```
+
+The language of the shop that is its default is required; a language the shop does not have is ignored.
+
+## External ID
+
+`external_id` (optional, at most 255 characters) is the id a group has in another system. A
+multishop parent sets it to the id of the group it sends, which links the two groups: the group is
+then updated, not created again, when the parent sends it, whatever its name is in this shop. It is
+**unique**: a group sending one that another group has gets a 400 with `errors.external_id`.
+
+```json
+{"title": {"da": "Blå", "en": "Blue"}, "external_id": "17"}
+```
+
+The values of a group are sent with the ids of the groups of this shop, so a shop that is a multishop
+child gets its attribute values in the groups the parent has them in.
 
 ## Read, update and delete
 
