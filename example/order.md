@@ -216,6 +216,16 @@ To make partial refund specify line id you want to refund, amount and quantity:
 ```
 You can omit amount and quantity, in this case this line will be fully refunded.
 
+If the payment module refuses to cancel the order (for example the payment turned out to be paid at the
+gateway meanwhile, or the gateway did not answer), no refund is made and the answer is `400`:
+
+```json
+{
+  "message": "It is paid now. Cancel it again if you still want to."
+}
+```
+Nothing was changed for that order; try again after reading the message.
+
 ## Response example
 
 ```json
